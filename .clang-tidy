@@ -1,0 +1,27 @@
+Checks: '
+*,
+-bugprone-easily-swappable-parameters,
+-altera-unroll-loops,
+-google-readability-todo,
+-readability-identifier-length,
+-objc-*,
+-cppcoreguidelines-*,
+-google-objc-*,
+-readability-magic-numbers,
+-modernize-*,
+-llvmlibc-*,
+-readability-implicit-bool-conversion,
+-readability-avoid-const-params-in-decls,
+-portability-no-assembler,
+-readability-suspicious-call-argument,
+-readability-function-cognitive-complexity,
+-readability-redundant-parentheses,
+-bugprone-narrowing-conversions,
+-llvm-header-guard,
+
+-bugprone-branch-clone,
+-bugprone-signed-bitwise,
+-bugprone-implicit-widening-of-multiplication-result,
+
+-portability-avoid-pragma-once,
+'

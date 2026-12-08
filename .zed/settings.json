@@ -1,0 +1,16 @@
+{
+	"ensure_final_newline_on_save": true,
+	"remove_trailing_whitespace_on_save": true,
+	"languages": {
+		"C": {
+			"tab_size": 2,
+			"hard_tabs": false,
+			"format_on_save": "on",
+		}
+	},
+	"file_types" : {
+		"SQL": [
+			"psql"
+		]
+	}
+}
