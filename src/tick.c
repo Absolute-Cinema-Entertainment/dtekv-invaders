@@ -14,6 +14,7 @@ uint32_t hashed_tick_count = 0;      // `tick_count` ran through PCG.
 uint32_t last_hashed_tick_count = 0; // Last tick's `hashed_tick_count`.
 
 const static uint32_t tick_freqency = 5;
+const static uint16_t max_score = 1024;
 
 // Helper function to convert a direction to it's equivelant coordinate change.
 static Pos dir_to_pos(Direction dir) {
@@ -328,8 +329,8 @@ void tick() {
     set_leds(avaliable);
 
     uint32_t score = calculate_score();
-    if (score >= 500) {
-      score = 500;
+    if (score >= max_score) {
+      score = max_score;
       rendered_background = 0;
       curr_scene = WIN;
     }
