@@ -85,8 +85,6 @@ extern uint32_t seconds_survived;
 
 extern uint32_t tot_kills;
 extern uint32_t tot_powerups;
-extern uint32_t tot_damage;
-extern uint32_t tot_ships_dead;
 
 void reset_game();
 void update_player_ships(const uint16_t switch_state);

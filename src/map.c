@@ -29,8 +29,6 @@ uint8_t powerup_time;
 
 uint32_t tot_kills;
 uint32_t tot_powerups;
-uint32_t tot_damage;
-uint32_t tot_ships_dead;
 uint32_t seconds_survived;
 
 // Update the lowest row of the map to match the current state of the switches,
@@ -59,13 +57,11 @@ void update_player_ships(const uint16_t switch_state) {
         } else if (powerup_time < 1) {
           ships_health[x] -= old_entity->health;
           new_entity.health -= old_entity->health;
-          tot_damage += old_entity->health;
 
           if (new_entity.health < 1) {
             ships_health[x] = 0;
             new_entity.health = 0;
             player_cooldowns[x] = DEATH_TICKS;
-            tot_ships_dead += 1;
           }
         }
 
@@ -94,10 +90,8 @@ void reset_game() {
   powerup_time = 0;
 
   // Reset score counters.
-  tot_damage = 0;
   tot_kills = 0;
   tot_powerups = 0;
-  tot_ships_dead = 0;
   seconds_survived = 0;
 
   // Initialize to no entities being present.

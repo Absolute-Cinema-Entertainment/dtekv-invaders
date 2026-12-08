@@ -158,13 +158,11 @@ static void move_projectiles(Map *map, Map *new_map) {
             (powerup_time < (uint32_t)1)) {
           other->health -= 1;
           ships_health[x] -= 1;
-          tot_damage += 1;
 
           *self = nothing;
 
           if (other->health < 1) {
             player_cooldowns[x] = DEATH_TICKS;
-            tot_ships_dead += 1;
           }
         }
       }
@@ -244,9 +242,6 @@ static void move_entities(Map *map, Map *new_map) {
         }
         continue;
       }
-      if (new_pos.y == 0 && entity.direction == UP) {
-        (*new_map)[y][x] = nothing;
-      }
 
       // Updates the map with the new position of the entity.
       if ((*new_map)[new_pos.y][new_pos.x].kind == NONE) {
@@ -262,8 +257,7 @@ static void move_entities(Map *map, Map *new_map) {
           const bool is_powerup = entity.kind == POWERUP;
 
           if (other->health <= 0) {
-            if (!is_powerup) {
-              (*new_map)[y][x] = nothing;
+            if (!is_powerup && entity.kind != METEORITE) {
               damage_player();
             }
           } else {
@@ -273,18 +267,16 @@ static void move_entities(Map *map, Map *new_map) {
             } else if (powerup_time < (uint32_t)1) {
               other->health -= self->health;
               ships_health[x] -= self->health;
-              tot_damage += self->health;
 
               if (other->health < 1) {
                 other->health = 0;
                 ships_health[x] = 0;
                 player_cooldowns[x] = DEATH_TICKS;
-                tot_ships_dead += 1;
               }
             }
-
-            *self = nothing;
           }
+
+          *self = nothing;
         }
       }
     }
