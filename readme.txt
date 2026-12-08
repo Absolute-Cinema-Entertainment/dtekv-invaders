@@ -2,7 +2,7 @@ Building:
 	Run `make` in this directory.
 
 Running:
-	Execute the program on the DTEK-V.
+	Execute the program on the DTEK-V (or https://dtekv.fritiof.dev/ with `EMULATED` defined in `src/main.h`).
 
 	Press the button to start the game.
 
@@ -20,5 +20,5 @@ Running:
 
 Directory structure:
 	`src` contains our original source code.
-	`sprites` contains sprites made by us that have been packed into `sprites.c` using https://github.com/Luracasmus/dtekv-sprite-packer.
+	`sprites` contains sprites made by us that have been packed into `src/sprites.c` using https://github.com/Luracasmus/dtekv-sprite-packer
 	`lib` contains code and assets from the course or third party sources that's not significantly modified by us.
