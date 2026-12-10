@@ -14,8 +14,8 @@
 // Number or variants in `Direction`.
 #define DIRECTIONS 9
 
-// Number of seconds a player ship is dead for before respawning.
-#define DEATH_TICKS 4
+// Number of ticks a player ship is dead for before respawning.
+#define DEATH_TICKS 8
 
 // Maximum health of the player.
 #define PLAYER_HEALTH 5

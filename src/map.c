@@ -35,7 +35,7 @@ uint32_t seconds_survived;
 // `switch_state` (returned by `get_sw`).
 void update_player_ships(const uint16_t switch_state) {
   for (uint8_t x = 0; x < (uint8_t)MAP_WIDTH; x++) {
-    Entity *old_entity = &(map[MAP_HEIGHT - 1][x]);
+    Entity old_entity = map[MAP_HEIGHT - 1][x];
 
     const Entity player = {PLAYER, STILL, (int8_t)ships_health[x]};
     Entity new_entity =
@@ -47,16 +47,16 @@ void update_player_ships(const uint16_t switch_state) {
                        // X coordinate).
 
     if (new_entity.kind == PLAYER) {
-      switch (old_entity->kind) {
+      switch (old_entity.kind) {
       case METEORITE:
       case FALLING_INVADER:
       case RANDOM_INVADER:
       case PROJECTILE: {
-        if (ships_health[x] < 1 && old_entity->kind != PROJECTILE) {
+        if (ships_health[x] < 1 && old_entity.kind != PROJECTILE) {
           damage_player();
         } else if (powerup_time < 1) {
-          ships_health[x] -= old_entity->health;
-          new_entity.health -= old_entity->health;
+          ships_health[x] -= old_entity.health;
+          new_entity.health -= old_entity.health;
 
           if (new_entity.health < 1) {
             ships_health[x] = 0;
@@ -77,7 +77,7 @@ void update_player_ships(const uint16_t switch_state) {
       }
     }
 
-    *old_entity = new_entity;
+    map[MAP_HEIGHT - 1][x] = new_entity;
   }
 }
 

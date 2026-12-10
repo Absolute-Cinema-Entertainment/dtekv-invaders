@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 // Disable features unsupported in the DTEK-V Emulator.
-// #define EMULATED
+#define EMULATED
 
 #ifndef EMULATED
 // Enable the profiling mode.

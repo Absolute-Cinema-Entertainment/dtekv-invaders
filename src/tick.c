@@ -81,13 +81,13 @@ static void collide(Entity *self, Entity *other, Entity new_self) {
   case PROJECTILE: {
     *self = nothing;
     if (other->kind != PLAYER && other->kind != METEORITE) {
-      other->health -= 1;
+      other->health -= new_self.health;
 
       if (other->health < 1) {
-        *other = nothing;
         if (self->direction == UP) {
           tot_kills += 1;
         }
+        *other = nothing;
       }
     }
 
@@ -95,12 +95,12 @@ static void collide(Entity *self, Entity *other, Entity new_self) {
   }
   default: {
     if (other->kind == PROJECTILE) {
-      new_self.health -= 1;
+      new_self.health -= other->health;
       if (new_self.health < 1) {
-        *other = nothing;
         if (other->direction == UP) {
           tot_kills += 1;
         }
+        *other = nothing;
       } else {
         *other = new_self;
       }
@@ -115,7 +115,7 @@ static void collide(Entity *self, Entity *other, Entity new_self) {
 
 // Damages the player's main health and triggers the game over scene.
 void damage_player() {
-  player_health -= 1;
+  player_health--;
 
   if (player_health < 1) {
     curr_scene = GAME_OVER;
@@ -157,12 +157,14 @@ static void move_projectiles(Map *map, Map *new_map) {
 
         if (other->kind == PLAYER && other->health > 0 &&
             (powerup_time < (uint32_t)1)) {
-          other->health -= 1;
-          ships_health[x] -= 1;
+          other->health -= entity.health;
+          ships_health[x] -= entity.health;
 
           *self = nothing;
 
           if (other->health < 1) {
+            other->health = 0;
+            ships_health[x] = 0;
             player_cooldowns[x] = DEATH_TICKS;
           }
         }
@@ -194,6 +196,9 @@ static void move_entities(Map *map, Map *new_map) {
       const Pos pos_change = dir_to_pos(entity.direction);
       const Pos new_pos = {pos_change.x + x, pos_change.y + y};
 
+      Entity *other = &((*new_map)[new_pos.y][new_pos.x]);
+      Entity *self = &((*new_map)[y][x]);
+
       // Sets the direction for the next tick.
       // Continues to the next tile if the current position change would move it
       // off the map.
@@ -203,7 +208,7 @@ static void move_entities(Map *map, Map *new_map) {
             (random >> 20U) % DIRECTIONS; // Change to a random direction.
 
         if (new_pos.x == MAP_WIDTH || new_pos.x < 0 || new_pos.y < 0) {
-          (*new_map)[y][x] = entity;
+          *self = entity;
           continue;
         }
 
@@ -212,12 +217,12 @@ static void move_entities(Map *map, Map *new_map) {
       case RANGED_INVADER: {
         if (new_pos.x == MAP_WIDTH) {
           entity.direction = LEFT;
-          (*new_map)[y][x] = entity;
+          *self = entity;
           continue;
         }
         if (new_pos.x < 0) {
           entity.direction = RIGHT;
-          (*new_map)[y][x] = entity;
+          *self = entity;
           continue;
         }
 
@@ -237,7 +242,7 @@ static void move_entities(Map *map, Map *new_map) {
 
       // Damages player if the entity slips through.
       if (new_pos.y >= MAP_HEIGHT) {
-        (*new_map)[y][x] = nothing;
+        *self = nothing;
         if (entity.kind != METEORITE && entity.kind != POWERUP) {
           damage_player();
         }
@@ -245,12 +250,10 @@ static void move_entities(Map *map, Map *new_map) {
       }
 
       // Updates the map with the new position of the entity.
-      if ((*new_map)[new_pos.y][new_pos.x].kind == NONE) {
-        (*new_map)[new_pos.y][new_pos.x] = entity;
-        (*new_map)[y][x] = nothing;
+      if (other->kind == NONE) {
+        *other = entity;
+        *self = nothing;
       } else {
-        Entity *other = &((*new_map)[new_pos.y][new_pos.x]);
-        Entity *self = &((*new_map)[y][x]);
 
         collide(self, other, entity);
 
@@ -264,7 +267,7 @@ static void move_entities(Map *map, Map *new_map) {
           } else {
             if (is_powerup) {
               powerup_time = POWERUP_DURATION;
-              tot_powerups += 1;
+              tot_powerups++;
             } else if (powerup_time < (uint32_t)1) {
               other->health -= self->health;
               ships_health[x] -= self->health;
