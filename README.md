@@ -7,8 +7,9 @@ Run `make` in this directory. **All** object files in the directory are removed.
 
 ## Running
 
-Execute `main.bin` on the DTEK-V (or [DTEK-V Emulator](https://dtekv.fritiof.dev/) with `EMULATED` defined in `src/main.h`).
+Execute `main.bin` on the DTEK-V board or load `main.bin` in the [DTEK-V Emulator](https://dtekv.fritiof.dev/) with `EMULATED` defined in `src/main.h`.
 
+### Gameplay
 Press the button to start the game.
 
 Control the player ships using the switches.

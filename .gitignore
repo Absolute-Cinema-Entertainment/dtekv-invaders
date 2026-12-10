@@ -2,7 +2,4 @@
 /a.out
 
 # Produced by make
-*.o
-*.elf
-*.elf.txt
-*.bin
+target
