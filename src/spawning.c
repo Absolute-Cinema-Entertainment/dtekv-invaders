@@ -11,14 +11,27 @@ void spawn_entities(const uint8_t chance, Map *new_map) {
   for (uint32_t i = 0; i < MAP_WIDTH; i++) {
     const uint32_t rng = pcg_1(i + hashed_tick_count);
     const uint32_t spawn_rng = rng >> 16U;
-    const uint32_t kind_rng = rng & (uint32_t)0xff;
+    const uint32_t kind_rng = rng & (uint32_t)0xfff;
     const uint32_t dir_rng = rng >> 24U;
 
     if ((*new_map)[0][i].kind == NONE && ((spawn_rng % chance) == 0)) {
-      // Add 3 to skip `NONE`, `PLAYER` and `PROJECTILE`.
-      const EntityKind kind = (kind_rng % SPAWNABLE_ENTITY_COUNT) + 3;
+      EntityKind kind;
       Direction direction;
       uint8_t health;
+      uint16_t kind_chance = kind_rng % 100;
+
+      // Construct non-uniform spawning probabilities.
+      if (kind_chance > 75) {
+        kind = FALLING_INVADER;
+      } else if (kind_chance > 50) {
+        kind = METEORITE;
+      } else if (kind_chance > 25) {
+        kind = RANDOM_INVADER;
+      } else if (kind_chance > 10) {
+        kind = POWERUP;
+      } else {
+        kind = RANGED_INVADER;
+      }
 
       switch (kind) {
       case RANDOM_INVADER: {
