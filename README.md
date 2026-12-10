@@ -3,7 +3,7 @@
 
 ## Building
 
-Run `make` in this directory. **All** object files in the directory are removed. The final binary will be named `main.bin`.
+Run `make` in this directory. **All** object files in the directory are removed. The final binary will be `target/main.bin`.
 
 ## Running
 
@@ -12,7 +12,7 @@ Execute `main.bin` on the DTEK-V board or load `main.bin` in the [DTEK-V Emulato
 ### Gameplay
 Press the button to start the game.
 
-Control the player ships using the switches.
+Control the player ships using the switches, up to activate them and down to deactivate them.
 
 Pause or unpause the game by pressing the button.
 
